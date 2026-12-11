@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103c34">
+  <meta name="description" content="Haven is a privacy-first Windows Sandbox launcher.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self';">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Haven — Private app workspaces</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" data-nav="overview" aria-label="Haven overview">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M20 3.5 34 9v9.4c0 8.8-5.8 14.9-14 18.1C11.8 33.3 6 27.2 6 18.4V9l14-5.5Z" fill="currentColor"/><path d="M14.3 20.1 18.2 24l8.2-8.4" stroke="#103C34" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-copy"><strong>haven</strong><small>PRIVATE WORKSPACES</small></span>
+      </a>
+
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Workspace">
+        <button class="nav-item is-active" type="button" data-nav="overview">
+          <span class="nav-icon" data-icon="grid"></span><span>Overview</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="workspaces">
+          <span class="nav-icon" data-icon="layers"></span><span>Workspaces</span><span class="nav-count" id="workspace-count">0</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="privacy">
+          <span class="nav-icon" data-icon="shield"></span><span>Privacy rules</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="activity">
+          <span class="nav-icon" data-icon="activity"></span><span>Local activity</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-label sidebar-label-lower">PREFERENCES</div>
+      <nav class="primary-nav" aria-label="Preferences">
+        <button class="nav-item" type="button" data-nav="settings">
+          <span class="nav-icon" data-icon="settings"></span><span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-note">
+        <span class="sidebar-note-icon" data-icon="lock"></span>
+        <div><strong>Private by default</strong><span>Designed to keep the host untouched.</span></div>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar">H</div>
+        <div class="user-copy"><strong>Local profile</strong><span>Nothing synced</span></div>
+        <span class="local-dot" aria-label="Local only"></span>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-title-wrap">
+          <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Open navigation"><span data-icon="menu"></span></button>
+          <div>
+            <div class="topbar-kicker">HAVEN <span>/</span> <span id="section-label">OVERVIEW</span></div>
+            <h1 id="page-title">Overview</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="local-status"><span class="status-dot"></span><span>Local only</span><span class="status-chevron" data-icon="chevron-down"></span></div>
+          <button class="topbar-help" type="button" data-action="explain-isolation" aria-label="How isolation works"><span data-icon="help"></span></button>
+        </div>
+      </header>
+
+      <div class="preview-banner" role="note">
+        <span class="banner-icon" data-icon="info"></span>
+        <div><strong>Prototype preview</strong><span>This browser demo saves preferences locally. It does not launch apps, isolate Windows processes, or change device identifiers.</span></div>
+        <button type="button" class="banner-link" data-action="explain-isolation">What this means <span data-icon="arrow-up-right"></span></button>
+      </div>
+
+      <main id="page-content" class="page-content" tabindex="-1"></main>
+
+      <footer class="app-footer">
+        <span><span class="footer-lock" data-icon="lock"></span> Your settings stay in this browser</span>
+        <span>HAVEN · WINDOWS CONCEPT PREVIEW</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="mobile-scrim" id="mobile-scrim" aria-hidden="true"></div>
+  <div id="modal-root"></div>
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

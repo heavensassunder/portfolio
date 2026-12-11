@@ -1,0 +1,11 @@
+# Local installs (the original repository currently tracks its existing tree).
+node_modules/
+/release/
+/.arena-build/
+
+# Runtime and local tooling output
+npm-debug.log*
+.DS_Store
+*.log
+.env*
+/Haven-Windows-11-Source.zip

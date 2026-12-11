@@ -1,26 +1,25 @@
 {
-  "name": "portfolio",
-  "version": "1.0.0",
+  "name": "haven-private-workspaces",
+  "version": "0.2.0",
+  "private": true,
   "type": "module",
-  "main": "server.js",
+  "main": "electron-main.cjs",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "desktop": "electron .",
+    "build:win": "node scripts/package-win.cjs",
+    "test": "node --test"
   },
-  "dependencies": {
-    "cloudinary": "^2.7.0",
-    "express": "^5.1.0",
-    "firebase": "^12.4.0"
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.7.0",
+    "express": "^5.1.0"
   },
-  "description": "",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/heavensassunder/portfolio.git"
+  "description": "Privacy-first Windows Sandbox launcher for disposable app workspaces.",
+  "engines": {
+    "node": ">=22.12.0"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/heavensassunder/portfolio/issues"
-  },
-  "homepage": "https://github.com/heavensassunder/portfolio#readme"
+  "keywords": ["privacy", "windows-sandbox", "app-isolation", "workspaces"],
+  "license": "UNLICENSED"
 }
